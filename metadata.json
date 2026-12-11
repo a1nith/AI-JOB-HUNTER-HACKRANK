@@ -1,0 +1,6 @@
+{
+  "name": "AI Job Hunter",
+  "description": "Intelligent career assistance platform combining AI-powered job discovery, resume analysis, tailored resume and cover letter generation, application tracking, skill gap analysis, and interview coaching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated candidate profile, onboarding details, and career preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "education": { "type": "string", "maxLength": 160 },
+        "institution": { "type": "string", "maxLength": 180 },
+        "graduationYear": { "type": "string", "maxLength": 16 },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Student / Intern", "Fresher (0-1 yrs)", "Entry-Level (1-3 yrs)", "Mid-Level (3-6 yrs)", "Senior (6+ yrs)", "Career Switcher"]
+        },
+        "preferredRoles": { "type": "array", "description": "Up to 15 preferred job roles." },
+        "preferredIndustries": { "type": "array", "description": "Up to 15 preferred industries." },
+        "skills": { "type": "array", "description": "Up to 60 technical and domain skills." },
+        "preferredEmploymentTypes": { "type": "array", "description": "Up to 6 employment types." },
+        "preferredLocations": { "type": "array", "description": "Up to 15 preferred cities or regions." },
+        "workMode": {
+          "type": "string",
+          "enum": ["Any", "Remote", "Hybrid", "Onsite"]
+        },
+        "targetRegion": {
+          "type": "string",
+          "enum": ["India", "International", "Both"]
+        },
+        "expectedSalary": { "type": "string", "maxLength": 80 },
+        "careerInterests": { "type": "string", "maxLength": 1000 },
+        "headline": { "type": "string", "maxLength": 200 },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "experienceLevel", "workMode", "targetRegion", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "ResumeDocument": {
+      "title": "ResumeDocument",
+      "description": "Structured user resume saved from builder or parsed from upload.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "templateStyle": { "type": "string", "enum": ["Modern Clean", "Executive Classic", "Technical Minimal"] },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "linkedin": { "type": "string", "maxLength": 240 },
+        "github": { "type": "string", "maxLength": 240 },
+        "portfolio": { "type": "string", "maxLength": 240 },
+        "summary": { "type": "string", "maxLength": 2500 },
+        "skills": { "type": "array", "description": "Up to 60 skills." },
+        "experience": { "type": "array", "description": "Up to 20 experience entries." },
+        "education": { "type": "array", "description": "Up to 15 education entries." },
+        "projects": { "type": "array", "description": "Up to 20 project entries." },
+        "certifications": { "type": "array", "description": "Up to 20 certifications." },
+        "achievements": { "type": "array", "description": "Up to 20 achievements." },
+        "rawText": { "type": "string", "maxLength": 35000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "templateStyle", "fullName", "createdAt", "updatedAt"]
+    },
+    "SavedJob": {
+      "title": "SavedJob",
+      "description": "A bookmarked job or internship listing saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "employmentType": { "type": "string", "maxLength": 60 },
+        "workMode": { "type": "string", "maxLength": 40 },
+        "salary": { "type": "string", "maxLength": 100 },
+        "sourceName": { "type": "string", "maxLength": 80 },
+        "sourceType": { "type": "string", "enum": ["live_api", "demonstration"] },
+        "applyUrl": { "type": "string", "maxLength": 500 },
+        "skills": { "type": "array", "description": "Up to 25 required skills." },
+        "matchScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId", "title", "company", "sourceType", "createdAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Tracked job application across recruitment stages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "employmentType": { "type": "string", "maxLength": 60 },
+        "workMode": { "type": "string", "maxLength": 40 },
+        "salary": { "type": "string", "maxLength": 100 },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "sourceName": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["saved", "applied", "assessment", "interview", "offer", "rejected"]
+        },
+        "appliedDate": { "type": "string", "maxLength": 40 },
+        "interviewDate": { "type": "string", "maxLength": 40 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "matchScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobId", "jobTitle", "company", "status", "createdAt", "updatedAt"]
+    },
+    "CoverLetter": {
+      "title": "CoverLetter",
+      "description": "AI-generated personalized cover letter saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "company": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "tone": { "type": "string", "enum": ["Formal", "Modern", "Concise", "Enthusiastic"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "jobTitle", "company", "tone", "content", "createdAt", "updatedAt"]
+    },
+    "ResumeAnalysis": {
+      "title": "ResumeAnalysis",
+      "description": "AI resume evaluation report stored for user reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "overallScore": { "type": "number" },
+        "jobSpecificScore": { "type": "number" },
+        "targetJobTitle": { "type": "string", "maxLength": 180 },
+        "summaryVerdict": { "type": "string", "maxLength": 1200 },
+        "reportPayload": { "type": "object", "description": "Structured category breakdown and improvement items." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "overallScore", "reportPayload", "createdAt"]
+    },
+    "InterviewSession": {
+      "title": "InterviewSession",
+      "description": "Mock interview session transcript and AI coaching feedback.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "company": { "type": "string", "maxLength": 160 },
+        "interviewType": { "type": "string", "enum": ["Technical", "Behavioral", "HR & Culture", "System Design", "Mixed"] },
+        "difficulty": { "type": "string", "enum": ["Fresher / Intern", "Mid-Level", "Senior"] },
+        "averageScore": { "type": "number" },
+        "turns": { "type": "array", "description": "Up to 25 Q&A evaluation turns." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "interviewType", "difficulty", "turns", "createdAt", "updatedAt"]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "User timeline activity entry for real dashboard history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["profile", "resume", "application", "saved_job", "interview", "cover_letter"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "createdAt"]
+    },
+    "AssistantMessage": {
+      "title": "AssistantMessage",
+      "description": "Career assistant conversation message persisted per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sender", "content", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private candidate profile, onboarding details, and career preferences."
+    },
+    "/users/{userId}/resumes/{resumeId}": {
+      "schema": { "$ref": "#/entities/ResumeDocument" },
+      "description": "Resumes authored or imported by the user."
+    },
+    "/users/{userId}/savedJobs/{savedJobId}": {
+      "schema": { "$ref": "#/entities/SavedJob" },
+      "description": "Jobs and internships bookmarked by the user."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications tracked by the user across recruitment stages."
+    },
+    "/users/{userId}/coverLetters/{letterId}": {
+      "schema": { "$ref": "#/entities/CoverLetter" },
+      "description": "Cover letters generated and edited by the user."
+    },
+    "/users/{userId}/resumeAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/ResumeAnalysis" },
+      "description": "AI resume analysis reports saved for the user."
+    },
+    "/users/{userId}/interviewSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/InterviewSession" },
+      "description": "AI interview preparation sessions and coaching feedback."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "Real user career activity timeline."
+    },
+    "/users/{userId}/assistantMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AssistantMessage" },
+      "description": "Persistent career assistant chat history."
+    }
+  }
+}
